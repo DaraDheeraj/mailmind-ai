@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "functions": {
+    "app/api/inngest/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/accounts/gmail/callback/route.ts": {
+      "maxDuration": 30
+    },
+    "app/api/search/reindex/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/user/export/route.ts": {
+      "maxDuration": 60
+    },
+    "app/api/user/me/route.ts": {
+      "maxDuration": 30
+    }
+  }
+}
+
