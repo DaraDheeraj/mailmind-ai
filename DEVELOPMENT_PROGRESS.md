@@ -1,6 +1,6 @@
 # MailMind AI - Development Progress
 
-Last updated: 2026-11-27
+Last updated: 2026-12-05
 
 ## Overview & Architecture Baseline
 - **Application Type:** Serverless smart email management platform
@@ -389,3 +389,25 @@ Last updated: 2026-11-27
 7. Connect a Gmail account end-to-end via the production URL to verify full sync → analysis → RAG pipeline.
 
 **All 11 phases are complete and verified. The application is production-ready pending the user's Vercel login and env-var configuration steps above.**
+
+---
+
+## Maintenance Update — Unified Inbox Text Overflow Fix (2026-12-05)
+
+### Changes Implemented
+- **`components/layout/app-shell.tsx`:** Added `min-w-0` to `<main>` so flex/grid descendants cannot expand the main column past the viewport width.
+- **`components/email/inbox-view.tsx`:**
+  - Added `min-w-0` to the root container, filter bar, search input container, controls group, split-view grid, left list column (`lg:col-span-5`), right detail column (`lg:col-span-7`), and list cards (`min-w-0 overflow-hidden`).
+  - Added `max-w-full min-w-0` on `<select>` filter controls and sort wrapper, `max-w-full` on the category pills strip, `truncate` on single-account email label in the sync status bar, and `[overflow-wrap:anywhere]` on sync status text, error alert text, and email list snippet/summary previews.
+- **`components/email/email-detail.tsx`:**
+  - Added `min-w-0` and `[overflow-wrap:anywhere]` to the email header subject, `From`/`To`/`Cc` metadata block, spam warning text, AI analysis container, failed-analysis banner, AI executive summary, extracted task titles, detected deadlines, original message body, and quoted history blocks.
+  - Replaced fixed `max-w-[240px]` on entity chips with `max-w-full min-w-0 truncate` and added `flex-wrap` on header/task action rows for narrow viewports.
+- **`tests/inbox-ui.test.ts`:** Added regression test verifying `min-w-0`, `[overflow-wrap:anywhere]`, and `max-w-full` safeguards on `InboxView` and `EmailDetail` with long unbroken URLs, email addresses, subjects, tasks, and deadlines.
+
+### Verified Results (2026-12-05)
+| Check | Result |
+|---|---|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm test` (19 test files) | ✅ **124/124 passing** (`tests/inbox-ui.test.ts` 6/6) |
+| `npm run build` | ✅ Turbopack clean build — 36 routes compiled |
+| Headless Chrome viewport audit (`list.html` & `detail.html` with built CSS + long unbroken URL/email stress data) | ✅ `1440px`, `1280px`, `1024px` (desktop), `768px` (tablet), `375px` & `320px` (mobile): `docScrollW <= vw`, `overflowing=0` across all 12 checks |

@@ -197,5 +197,97 @@ describe("Phase 6 — Smart Unified Inbox UI Components", () => {
     expect(html).toContain("Analysis failed: Timeout during processing");
     expect(html).toContain("Retry");
   });
+
+  it("applies responsive overflow-wrapping and min-w-0 safeguards for long unbroken content", () => {
+    const longUrl =
+      "https://accounts.example-enterprise-platform.com/oauth2/v2/auth/callback?code=4/0AeanS0aVeryLongUnbrokenVerificationTokenStringWithoutAnySpaces1234567890";
+    const longEmail =
+      "extremely.long.automated.notification.sender+bounce.id.123456@subdomain.enterprise-mailer.example.com";
+
+    const inboxHtml = renderToStaticMarkup(
+      React.createElement(InboxView, {
+        initialEmails: [
+          {
+            ...sampleEmailItem,
+            from: { name: "Enterprise Notification Service", address: longEmail },
+            subject: "URGENT_DEPLOYMENT_TICKET_2026_12_05_UNBROKEN_IDENTIFIER_9876543210",
+            snippet: `Review ${longUrl}`,
+            analysis: {
+              ...sampleEmailItem.analysis!,
+              summary: `Action required on ${longUrl}`,
+            },
+          },
+        ],
+        accounts: [
+          sampleAccount,
+          {
+            id: "65f000000000000000000002",
+            emailAddress: longEmail,
+            provider: "gmail",
+            status: "connected",
+            lastSyncAt: "2026-11-26T08:00:00.000Z",
+          },
+        ],
+      })
+    );
+
+    expect(inboxHtml).toContain("min-w-0 lg:col-span-5");
+    expect(inboxHtml).toContain("min-w-0 lg:col-span-7");
+    expect(inboxHtml).toContain("[overflow-wrap:anywhere]");
+    expect(inboxHtml).toContain("max-w-full");
+
+    const detailHtml = renderToStaticMarkup(
+      React.createElement(EmailDetail, {
+        email: {
+          id: sampleEmailItem.id,
+          accountId: sampleAccount.id,
+          subject: "URGENT_DEPLOYMENT_TICKET_2026_12_05_UNBROKEN_IDENTIFIER_9876543210",
+          from: { name: "Enterprise Notification Service", address: longEmail },
+          to: [longEmail],
+          cc: [longEmail],
+          bodyText: `Check ${longUrl}`,
+          hasHtml: false,
+          hasAttachments: false,
+          isRead: false,
+          labels: ["INBOX"],
+          sentAt: sampleEmailItem.sentAt,
+          analysis: {
+            status: "complete",
+            category: "Important",
+            categoryConfidence: 0.95,
+            priority: "High",
+            importanceScore: 95,
+            summary: `Summary with ${longUrl}`,
+            sentiment: "neutral",
+            replyRequired: "yes",
+            spamProbability: 0.05,
+            entities: [{ type: "url", text: longUrl }],
+          },
+          tasks: [
+            {
+              id: "t-long",
+              title: `Verify ${longUrl}`,
+              description: null,
+              dueAt: null,
+              status: "pending",
+            },
+          ],
+          deadlines: [
+            {
+              id: "d-long",
+              title: "Deadline_Without_Spaces_1234567890",
+              dueAt: "2026-12-06T12:00:00.000Z",
+              originalPhrase: "before_2026-12-06_unbroken",
+              confidence: 0.9,
+            },
+          ],
+        },
+      })
+    );
+
+    expect(detailHtml).toContain("[overflow-wrap:anywhere]");
+    expect(detailHtml).not.toContain("max-w-[240px]");
+    expect(detailHtml).toContain("max-w-full min-w-0 truncate");
+  });
 });
 

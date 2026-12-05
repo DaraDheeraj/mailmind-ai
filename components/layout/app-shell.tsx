@@ -36,7 +36,7 @@ export function AppShell({ user, children }: { user: { name?: string | null; ema
             </form>
           </div>
         </header>
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+        <main id="main" className="mx-auto w-full max-w-6xl min-w-0 flex-1 px-4 py-8 sm:px-6">
           {children}
         </main>
       </div>

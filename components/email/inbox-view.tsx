@@ -287,13 +287,13 @@ export function InboxView({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       {/* Sync Status & Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted px-1">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 [overflow-wrap:anywhere]">
+          <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
             <span
-              className={`size-2 rounded-full ${
+              className={`size-2 shrink-0 rounded-full ${
                 activeAccountObj?.status === "error" || activeAccountObj?.status === "needs_reauth"
                   ? "bg-signal"
                   : activeAccountObj?.status === "syncing"
@@ -301,9 +301,11 @@ export function InboxView({
                   : "bg-accent"
               }`}
             />
-            {accounts.length === 1
-              ? accounts[0]?.emailAddress
-              : `${accounts.length} connected accounts`}
+            <span className="truncate">
+              {accounts.length === 1
+                ? accounts[0]?.emailAddress
+                : `${accounts.length} connected accounts`}
+            </span>
           </span>
           {activeAccountObj?.lastSyncAt && (
             <span>
@@ -340,9 +342,9 @@ export function InboxView({
       </div>
 
       {/* Top Filter & Sort Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-surface p-3 rounded-lg border border-line">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 bg-surface p-3 rounded-lg border border-line min-w-0">
         {/* Search Input */}
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted" />
           <input
             type="text"
@@ -360,13 +362,13 @@ export function InboxView({
         </div>
 
         {/* Account, Priority, Sort & Unread Controls */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           {accounts.length > 1 && (
             <select
               aria-label="Filter by account"
               value={selectedAccount}
               onChange={(e) => setSelectedAccount(e.target.value)}
-              className="text-xs bg-paper border border-line rounded-md px-2.5 py-2 text-ink focus:outline-none h-9"
+              className="min-w-0 max-w-full text-xs bg-paper border border-line rounded-md px-2.5 py-2 text-ink focus:outline-none h-9"
             >
               <option value="All">All Accounts ({accounts.length})</option>
               {accounts.map((acc) => (
@@ -381,7 +383,7 @@ export function InboxView({
             aria-label="Filter by priority"
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="text-xs bg-paper border border-line rounded-md px-2.5 py-2 text-ink focus:outline-none h-9"
+            className="min-w-0 max-w-full text-xs bg-paper border border-line rounded-md px-2.5 py-2 text-ink focus:outline-none h-9"
           >
             <option value="All">All Priorities</option>
             <option value="High">High Priority (≥70)</option>
@@ -389,13 +391,13 @@ export function InboxView({
             <option value="Low">Low Priority</option>
           </select>
 
-          <div className="inline-flex items-center gap-1 bg-paper border border-line rounded-md px-2 h-9">
-            <ArrowUpDown className="size-3.5 text-muted" />
+          <div className="inline-flex min-w-0 max-w-full items-center gap-1 bg-paper border border-line rounded-md px-2 h-9">
+            <ArrowUpDown className="size-3.5 shrink-0 text-muted" />
             <select
               aria-label="Sort emails"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as InboxSortOption)}
-              className="text-xs bg-transparent text-ink focus:outline-none"
+              className="min-w-0 max-w-full text-xs bg-transparent text-ink focus:outline-none"
             >
               <option value="date_desc">Newest First</option>
               <option value="date_asc">Oldest First</option>
@@ -416,7 +418,7 @@ export function InboxView({
       </div>
 
       {/* Category Pills Bar */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+      <div className="flex max-w-full items-center gap-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
         <button
           onClick={() => setSelectedCategory("All")}
           className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition-colors ${
@@ -446,9 +448,9 @@ export function InboxView({
       {listError && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-lg border border-signal/40 bg-signal/10 px-4 py-3 text-xs text-signal"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-signal/40 bg-signal/10 px-4 py-3 text-xs text-signal"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
             <AlertCircle className="size-4 shrink-0" />
             <span>{listError}</span>
           </div>
@@ -459,10 +461,10 @@ export function InboxView({
       )}
 
       {/* Main Two-Pane Split View */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start min-h-[600px]">
+      <div className="grid min-w-0 grid-cols-1 lg:grid-cols-12 gap-4 items-start min-h-[600px]">
         {/* Email List Column (Left: 5 cols on lg) */}
         <div
-          className={`lg:col-span-5 space-y-2 ${
+          className={`min-w-0 lg:col-span-5 space-y-2 ${
             selectedEmailId ? "hidden lg:block" : "block"
           }`}
         >
@@ -520,8 +522,8 @@ export function InboxView({
               )}
             </div>
           ) : (
-            <div className="space-y-3">
-              <div className="divide-y divide-line rounded-lg border border-line bg-surface overflow-hidden max-h-[750px] overflow-y-auto">
+            <div className="min-w-0 space-y-3">
+              <div className="min-w-0 divide-y divide-line rounded-lg border border-line bg-surface overflow-hidden max-h-[750px] overflow-y-auto">
                 {emails.map((item) => {
                   const isSelected = item.id === selectedEmailId;
                   const isSpam =
@@ -542,7 +544,7 @@ export function InboxView({
                           handleSelectEmail(item.id);
                         }
                       }}
-                      className={`p-3.5 cursor-pointer transition-colors hover:bg-paper/80 focus:outline-none focus:bg-paper/80 ${
+                      className={`min-w-0 overflow-hidden p-3.5 cursor-pointer transition-colors hover:bg-paper/80 focus:outline-none focus:bg-paper/80 ${
                         isSelected ? "bg-accent/10 border-l-4 border-l-accent" : ""
                       }`}
                     >
@@ -572,7 +574,7 @@ export function InboxView({
                         {item.subject || "(No Subject)"}
                       </p>
 
-                      <p className="text-xs text-muted line-clamp-2 mt-1 leading-relaxed">
+                      <p className="text-xs text-muted line-clamp-2 mt-1 leading-relaxed [overflow-wrap:anywhere]">
                         {item.analysis?.summary || item.snippet}
                       </p>
 
@@ -644,7 +646,7 @@ export function InboxView({
 
         {/* Email Detail Column (Right: 7 cols on lg) */}
         <div
-          className={`lg:col-span-7 ${
+          className={`min-w-0 lg:col-span-7 ${
             !selectedEmailId ? "hidden lg:block" : "block"
           }`}
         >

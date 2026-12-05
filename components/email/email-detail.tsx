@@ -136,21 +136,21 @@ export function EmailDetail({
     ai?.category === "Spam" || (ai?.spamProbability !== null && ai?.spamProbability !== undefined && ai.spamProbability >= 0.7);
 
   return (
-    <div className="space-y-5 p-4 sm:p-6 bg-surface rounded-lg border border-line">
+    <div className="min-w-0 space-y-5 p-4 sm:p-6 bg-surface rounded-lg border border-line">
       {/* Header */}
       <div className="border-b border-line pb-4">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div className="space-y-1 min-w-0">
-            <div className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 min-w-0">
+          <div className="space-y-1 min-w-0 flex-1">
+            <div className="flex items-center gap-2 min-w-0">
               {!email.isRead && (
                 <span className="size-2 rounded-full bg-accent shrink-0" title="Unread" />
               )}
-              <h1 className="text-lg font-semibold text-ink break-words">
+              <h1 className="min-w-0 flex-1 text-lg font-semibold text-ink break-words [overflow-wrap:anywhere]">
                 {email.subject || "(No Subject)"}
               </h1>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
             {email.hasAttachments && (
               <span className="inline-flex items-center gap-1 text-xs text-muted">
                 <Paperclip className="size-3.5" /> Attachment
@@ -184,7 +184,7 @@ export function EmailDetail({
           </div>
         </div>
 
-        <div className="mt-3 text-xs text-muted space-y-1">
+        <div className="mt-3 min-w-0 text-xs text-muted space-y-1 break-words [overflow-wrap:anywhere]">
           <p>
             <strong className="text-ink font-medium">From:</strong>{" "}
             {email.from.name ? `${email.from.name} <${email.from.address}>` : email.from.address}
@@ -206,7 +206,7 @@ export function EmailDetail({
       {isHighSpamRisk && (
         <div className="flex items-start gap-2.5 rounded-lg border border-signal/40 bg-signal/10 p-3 text-xs text-signal">
           <AlertTriangle className="size-4 shrink-0 mt-0.5" />
-          <div>
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             <p className="font-semibold">Potential Spam or Phishing Detected</p>
             <p className="opacity-90 mt-0.5">
               MailMind AI flagged this message with {Math.round((ai?.spamProbability ?? 0.9) * 100)}% risk probability. Exercise caution with links or requests.
@@ -216,8 +216,8 @@ export function EmailDetail({
       )}
 
       {/* AI Intelligence Section */}
-      <div className="rounded-lg border border-accent/25 bg-accent/5 p-4 space-y-4">
-        <div className="flex items-center justify-between gap-2">
+      <div className="min-w-0 rounded-lg border border-accent/25 bg-accent/5 p-4 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-accent font-semibold text-sm">
             <Sparkles className="size-4" />
             <span>MailMind AI Analysis</span>
@@ -241,10 +241,10 @@ export function EmailDetail({
         )}
 
         {ai?.status === "failed" ? (
-          <div className="text-xs text-signal flex items-center justify-between gap-2 bg-signal/5 p-3 rounded border border-signal/30">
-            <div className="flex items-center gap-2">
-              <AlertTriangle className="size-4 shrink-0" />
-              <span>Analysis failed: {ai.error || "Unexpected error during NLP processing."}</span>
+          <div className="text-xs text-signal flex flex-wrap items-center justify-between gap-2 bg-signal/5 p-3 rounded border border-signal/30">
+            <div className="flex min-w-0 items-start gap-2 [overflow-wrap:anywhere]">
+              <AlertTriangle className="size-4 shrink-0 mt-0.5" />
+              <span className="min-w-0">Analysis failed: {ai.error || "Unexpected error during NLP processing."}</span>
             </div>
             <Button size="sm" variant="secondary" onClick={handleReanalyze} disabled={reanalyzing} className="h-7 text-xs">
               Retry
@@ -290,11 +290,11 @@ export function EmailDetail({
 
             {/* AI Summary */}
             {ai.summary && (
-              <div className="text-xs sm:text-sm text-ink/90 bg-surface/80 rounded p-3 border border-line">
+              <div className="min-w-0 text-xs sm:text-sm text-ink/90 bg-surface/80 rounded p-3 border border-line">
                 <p className="font-medium text-xs text-muted mb-1 uppercase tracking-wider">
                   AI Executive Summary
                 </p>
-                <p className="leading-relaxed">{ai.summary}</p>
+                <p className="leading-relaxed break-words [overflow-wrap:anywhere]">{ai.summary}</p>
               </div>
             )}
 
@@ -314,13 +314,13 @@ export function EmailDetail({
                   {email.tasks.map((task) => (
                     <li
                       key={task.id}
-                      className="text-xs flex items-start justify-between gap-2 bg-surface/60 rounded p-2 border border-line"
+                      className="text-xs flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 bg-surface/60 rounded p-2 border border-line"
                     >
-                      <div className="flex items-start gap-2 min-w-0">
+                      <div className="flex items-start gap-2 min-w-0 flex-1">
                         <span className="mt-1.5 size-1.5 rounded-full bg-accent shrink-0" />
-                        <span className="flex-1 break-words">{task.title}</span>
+                        <span className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">{task.title}</span>
                       </div>
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <Badge tone="neutral" className="text-[10px] py-0 capitalize">
                           {task.status}
                         </Badge>
@@ -349,7 +349,7 @@ export function EmailDetail({
                       key={dl.id}
                       className="text-xs flex flex-wrap items-center justify-between gap-2 bg-surface/60 rounded p-2 border border-line"
                     >
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1 break-words [overflow-wrap:anywhere]">
                         <span className="font-medium text-ink">{dl.title}</span>
                         <span className="text-[11px] text-muted ml-2">
                           ("{dl.originalPhrase}")
@@ -371,7 +371,7 @@ export function EmailDetail({
                 {ai.entities.slice(0, 8).map((ent, idx) => (
                   <span
                     key={idx}
-                    className="inline-flex items-center gap-1 text-[11px] bg-ink/5 px-2 py-0.5 rounded border border-line max-w-[240px] truncate"
+                    className="inline-flex items-center gap-1 text-[11px] bg-ink/5 px-2 py-0.5 rounded border border-line max-w-full min-w-0 truncate"
                     title={`${ent.type}: ${ent.text}`}
                   >
                     {ent.type === "money" && <DollarSign className="size-3 text-emerald-500 shrink-0" />}
@@ -401,11 +401,11 @@ export function EmailDetail({
       </div>
 
       {/* Clean Original Message Body */}
-      <div className="space-y-2">
+      <div className="min-w-0 space-y-2">
         <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
           Original Message
         </h3>
-        <div className="rounded border border-line p-4 text-sm font-sans whitespace-pre-wrap break-words leading-relaxed text-ink bg-paper/40">
+        <div className="min-w-0 rounded border border-line p-4 text-sm font-sans whitespace-pre-wrap break-words [overflow-wrap:anywhere] leading-relaxed text-ink bg-paper/40">
           {newContent || email.bodyText || "(Empty message body)"}
         </div>
 
@@ -428,7 +428,7 @@ export function EmailDetail({
               )}
             </Button>
             {showQuoted && (
-              <div className="mt-2 rounded border border-dashed border-line p-3 text-xs font-sans whitespace-pre-wrap break-words leading-relaxed text-muted bg-paper/30">
+              <div className="mt-2 min-w-0 rounded border border-dashed border-line p-3 text-xs font-sans whitespace-pre-wrap break-words [overflow-wrap:anywhere] leading-relaxed text-muted bg-paper/30">
                 {quotedContent}
               </div>
             )}
